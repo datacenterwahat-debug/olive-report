@@ -1,39 +1,39 @@
 {
-  "reportDate": "2026-12-15",
+  "reportDate": "2026-12-17",
   "totals": {
     "expected": 35.0,
-    "actual": 26.3
+    "actual": 27.36
   },
   "varieties": [
     {
       "name": "Coratina",
       "expected": 6.73,
-      "actual": 6.23
+      "actual": 6.38
     },
     {
       "name": "Picual",
       "expected": 2.77,
-      "actual": 2.77
+      "actual": 2.97
     },
     {
       "name": "Manzanillo",
       "expected": 1.0,
-      "actual": 1.0
+      "actual": 1.08
     },
     {
       "name": "Kalamata",
       "expected": 0.25,
-      "actual": 0.25
+      "actual": 0.32
     },
     {
       "name": "Koroneiki",
       "expected": 10.55,
-      "actual": 10.05
+      "actual": 10.11
     },
     {
       "name": "Maraqi",
       "expected": 13.7,
-      "actual": 6.0
+      "actual": 6.5
     }
   ],
   "harvestAndOil": [
@@ -85,6 +85,13 @@
       "oilTon": 0.429,
       "extractPct": 10.51,
       "acidityPct": 0.41
+    },
+    {
+      "date": "2026-12-17",
+      "loadingTon": 6.0,
+      "oilTon": 0.55,
+      "extractPct": 9.17,
+      "acidityPct": 0.4
     }
   ]
 }

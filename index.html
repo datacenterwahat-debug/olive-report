@@ -308,6 +308,9 @@
           <button class="btn btn-admin" type="button" onclick="resetSavedData()">
             ↺ Reset Saved
           </button>
+          <button class="btn btn-admin" type="button" onclick="downloadDataJson()">
+            ⬇️ Download data.json
+          </button>
           <input type="file" id="fileInput" class="file-input" accept=".xlsx,.xls">
         </div>
 
@@ -633,45 +636,14 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       STATE = JSON.parse(JSON.stringify(DEFAULT_DATA));
       activeVariety = 'ALL';
-  
-    async function loadDataFromServer() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.varieties) && Array.isArray(remote.harvestAndOil)) {
-          STATE = remote;
-          saveStateToLocal();
-          activeVariety = 'ALL';
-          renderAll();
-        }
-      } catch (e) {}
-    }
-
-    renderAll();
-    loadDataFromServer();
-      showStatus('↺ Saved browser data reset to default workbook snapshot.');
+        renderAll();
+      loadDataFromServer();
+      showStatus('↺ Local data cleared. Reloaded the published data.json.');
     }
 
     function setVarietyFilter(name) {
       activeVariety = name;
-  
-    async function loadDataFromServer() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.varieties) && Array.isArray(remote.harvestAndOil)) {
-          STATE = remote;
-          saveStateToLocal();
-          activeVariety = 'ALL';
-          renderAll();
-        }
-      } catch (e) {}
-    }
-
-    renderAll();
-    loadDataFromServer();
+      renderAll();
     }
 
     function renderFilterButtons() {
@@ -1028,7 +1000,7 @@
           if (d && d.y) return `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
         } catch (e) {}
       }
-      if (v instanceof Date && !isNaN(v.getTime())) {
+      if (Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v.getTime())) {
         return `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, '0')}-${String(v.getDate()).padStart(2, '0')}`;
       }
       const s = String(v).trim();
@@ -1113,24 +1085,8 @@
 
           activeVariety = 'ALL';
           saveStateToLocal();
-      
-    async function loadDataFromServer() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.varieties) && Array.isArray(remote.harvestAndOil)) {
-          STATE = remote;
-          saveStateToLocal();
-          activeVariety = 'ALL';
           renderAll();
-        }
-      } catch (e) {}
-    }
-
-    renderAll();
-    loadDataFromServer();
-          showStatus(`✅ Excel loaded successfully! Updated <b>${parsedVarieties.length}</b> varieties (Total Actual: ${fmt(totalActualTon, 2)} Ton / Expected: ${fmt(totalExpectedTon, 2)} Ton), <b>${parsedOil.length}</b> loading dates, and latest date: <b>${STATE.reportDate}</b>.`);
+          showStatus(`✅ Excel loaded successfully! Updated <b>${parsedVarieties.length}</b> varieties (Total Actual: ${fmt(totalActualTon, 2)} Ton / Expected: ${fmt(totalExpectedTon, 2)} Ton), <b>${parsedOil.length}</b> loading dates, and latest date: <b>${STATE.reportDate}</b>.<br>⚠️ هذا التحديث ظاهر في متصفحك فقط. اضغط <b>⬇️ Download data.json</b> ثم استبدل به الملف في GitHub ليراه الجميع.`);
         } catch (err) {
           showStatus('❌ Error reading Excel file: ' + err.message, true);
         }
@@ -1139,6 +1095,16 @@
       e.target.value = '';
     });
 
+    function downloadDataJson() {
+      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
 
     async function loadDataFromServer() {
       try {
