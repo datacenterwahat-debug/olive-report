@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Linah Farms • Olive Harvest & Oil Report 2026</title>
-  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=mxSuC2QRhXRp8ySg4bblOYg8gj047XbKhRqtzvm1qUzVmx5xgnfoDzXNzXxt0pKvfySw1YD5L7y_LV5sfNSw7fD-aJCgg80JPO8sYiDzq57idYPhV8Vil3S2hBeF0AXHIDrZML9yplS4M7PXyRNRwru9ZQ6is8Dq3tfv-tGSB9rlNsJGnpch5Oxj2TpjKEU56n3HtC5cZN1YwryGvLr--vh-EgnZwnMN2bP6gWGmnxtop5VKMjEUepXcqPrb6BGCb0swq1IYu6qgNO-JYonRXw7j-hY3yEBTTfej72jbQTchKEQ_ylKonlZDIdWsu3oG" charset="UTF-8"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=FdeaWg8tMDirEd6pJi3vfJLkjDd22wvCbg8ApMXN0DbaDqok4PTXlC8Tb8u2O869vHEvCfHb2mVmWw9q2v2qLli2L8bRHf2JoDH1CCiUSNoRMGj0Qx3skNRVqDwfuLKocL-dVoP60uwiMdbXqcI_SJwxlwK6zxvq4IuqtosNUbLQMhPe4oChorhGi9RWcN_pKEbr07Ezv1-lIeG2X0I67PQ8qSkns8yGbDUjP8OZFzQ4wNvGdNp2zyFrLtpXMJVJ6eE9sV5UT5io3z_2EqByBkSoWjez73jKYKakqktR60spnB1TELNKCMx0Krfhl5QG" charset="UTF-8"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -555,6 +555,18 @@
     let STATE = JSON.parse(JSON.stringify(DEFAULT_DATA));
 
     const STORAGE_KEY = 'linah_olive_harvest_2026_state_v1';
+    const CUSTOM_EXCEL_KEY = 'linah_olive_harvest_2026_custom_excel_v1';
+
+    function hasCustomExcel() {
+      try { return localStorage.getItem(CUSTOM_EXCEL_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    function setCustomExcelFlag(val) {
+      try {
+        if (val) localStorage.setItem(CUSTOM_EXCEL_KEY, '1');
+        else localStorage.removeItem(CUSTOM_EXCEL_KEY);
+      } catch (e) {}
+    }
 
     function saveStateToLocal() {
       try {
@@ -575,6 +587,8 @@
 
     loadStateFromLocal();
     let activeVariety = 'ALL';
+    renderAll();
+    loadDataFromServer();
 
     let chartVarCompare = null;
     let chartVarPct = null;
@@ -629,12 +643,9 @@
     }
 
     
-    function resetSavedData() {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      STATE = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      activeVariety = 'ALL';
-  
+    
     async function loadDataFromServer() {
+      if (hasCustomExcel()) return;
       try {
         const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
@@ -648,30 +659,21 @@
       } catch (e) {}
     }
 
-    renderAll();
-    loadDataFromServer();
+    function resetSavedData() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        setCustomExcelFlag(false);
+      } catch (e) {}
+      STATE = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      activeVariety = 'ALL';
+      renderAll();
+      loadDataFromServer();
       showStatus('↺ Saved browser data reset to default workbook snapshot.');
     }
 
     function setVarietyFilter(name) {
       activeVariety = name;
-  
-    async function loadDataFromServer() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.varieties) && Array.isArray(remote.harvestAndOil)) {
-          STATE = remote;
-          saveStateToLocal();
-          activeVariety = 'ALL';
-          renderAll();
-        }
-      } catch (e) {}
-    }
-
-    renderAll();
-    loadDataFromServer();
+      renderAll();
     }
 
     function renderFilterButtons() {
@@ -1112,24 +1114,9 @@
           }
 
           activeVariety = 'ALL';
+          setCustomExcelFlag(true);
           saveStateToLocal();
-      
-    async function loadDataFromServer() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.varieties) && Array.isArray(remote.harvestAndOil)) {
-          STATE = remote;
-          saveStateToLocal();
-          activeVariety = 'ALL';
           renderAll();
-        }
-      } catch (e) {}
-    }
-
-    renderAll();
-    loadDataFromServer();
           showStatus(`✅ Excel loaded successfully! Updated <b>${parsedVarieties.length}</b> varieties (Total Actual: ${fmt(totalActualTon, 2)} Ton / Expected: ${fmt(totalExpectedTon, 2)} Ton), <b>${parsedOil.length}</b> loading dates, and latest date: <b>${STATE.reportDate}</b>.`);
         } catch (err) {
           showStatus('❌ Error reading Excel file: ' + err.message, true);
@@ -1138,24 +1125,6 @@
       reader.readAsArrayBuffer(file);
       e.target.value = '';
     });
-
-
-    async function loadDataFromServer() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (remote && Array.isArray(remote.varieties) && Array.isArray(remote.harvestAndOil)) {
-          STATE = remote;
-          saveStateToLocal();
-          activeVariety = 'ALL';
-          renderAll();
-        }
-      } catch (e) {}
-    }
-
-    renderAll();
-    loadDataFromServer();
   </script>
 </body>
 </html>
