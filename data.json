@@ -2,7 +2,7 @@
   "reportDate": "2026-12-15",
   "totals": {
     "expected": 35,
-    "actual": 26.3
+    "actual": 31.92
   },
   "varieties": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "name": "Maraqi",
-      "actual": 6,
+      "actual": 11.62,
       "expected": 13.7
     }
   ],
