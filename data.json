@@ -7,33 +7,33 @@
   "varieties": [
     {
       "name": "Coratina",
-      "actual": 6.23,
-      "expected": 6.73
+      "expected": 6.73,
+      "actual": 6.23
     },
     {
       "name": "Picual",
-      "actual": 2.77,
-      "expected": 2.77
+      "expected": 2.77,
+      "actual": 2.77
     },
     {
       "name": "Manzanillo",
-      "actual": 1,
-      "expected": 1
+      "expected": 1,
+      "actual": 1
     },
     {
       "name": "Kalamata",
-      "actual": 0.25,
-      "expected": 0.25
+      "expected": 0.25,
+      "actual": 0.25
     },
     {
       "name": "Koroneiki",
-      "actual": 10.05,
-      "expected": 10.55
+      "expected": 10.55,
+      "actual": 10.05
     },
     {
       "name": "Maraqi",
-      "actual": 11.62,
-      "expected": 13.7
+      "expected": 13.7,
+      "actual": 11.62
     }
   ],
   "harvestAndOil": [
@@ -41,50 +41,57 @@
       "date": "2026-10-27",
       "loadingTon": 4.28,
       "oilTon": 0.318,
-      "extractPct": 7.429906542056075,
-      "acidityPct": 1.0999999999999999
+      "extractPct": 7.43,
+      "acidityPct": 1.1
     },
     {
       "date": "2026-10-30",
       "loadingTon": 3.32,
       "oilTon": 0.346,
-      "extractPct": 10.421686746987952,
+      "extractPct": 10.42,
       "acidityPct": 1.3
     },
     {
       "date": "2026-11-04",
       "loadingTon": 2.97,
       "oilTon": 0.219,
-      "extractPct": 7.373737373737374,
-      "acidityPct": 0.8200000000000001
+      "extractPct": 7.37,
+      "acidityPct": 0.82
     },
     {
       "date": "2026-11-09",
       "loadingTon": 2.21,
       "oilTon": 0.198,
-      "extractPct": 8.959276018099548,
+      "extractPct": 8.96,
       "acidityPct": 0.86
     },
     {
       "date": "2026-12-07",
       "loadingTon": 4.26,
       "oilTon": 0.529,
-      "extractPct": 12.417840375586854,
-      "acidityPct": 0.5599999999999999
+      "extractPct": 12.42,
+      "acidityPct": 0.56
     },
     {
       "date": "2026-12-12",
       "loadingTon": 5.18,
       "oilTon": 0.48,
-      "extractPct": 9.266409266409266,
-      "acidityPct": 0.38999999999999996
+      "extractPct": 9.27,
+      "acidityPct": 0.39
     },
     {
       "date": "2026-12-15",
       "loadingTon": 4.08,
       "oilTon": 0.429,
-      "extractPct": 10.514705882352942,
-      "acidityPct": 0.41000000000000003
+      "extractPct": 10.51,
+      "acidityPct": 0.41
+    },
+    {
+      "date": "2025-12-21",
+      "loadingTon": 5.62,
+      "oilTon": 0.937,
+      "extractPct": 16.67,
+      "acidityPct": 1.1
     }
   ]
 }
