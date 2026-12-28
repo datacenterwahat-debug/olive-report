@@ -1,8 +1,8 @@
 {
-  "reportDate": "2026-12-21",
+  "reportDate": "2026-12-26",
   "totals": {
     "expected": 35,
-    "actual": 31.92
+    "actual": 38.04
   },
   "varieties": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "name": "Maraqi",
-      "actual": 11.62,
+      "actual": 17.74,
       "expected": 13.7
     }
   ],
@@ -91,6 +91,13 @@
       "loadingTon": 5.62,
       "oilTon": 0.937,
       "extractPct": 16.672597864768683,
+      "acidityPct": 1.0999999999999999
+    },
+    {
+      "date": "2026-12-26",
+      "loadingTon": 6.12,
+      "oilTon": 1.026,
+      "extractPct": 16.764705882352942,
       "acidityPct": 1.0999999999999999
     }
   ]
