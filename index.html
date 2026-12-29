@@ -761,16 +761,16 @@
             {
               label: 'Expected (Ton)',
               data: expData,
-              backgroundColor: 'rgba(124, 179, 66, 0.82)',
-              borderColor: '#558b2f',
-              borderWidth: 1,
+              backgroundColor: '#cfe1c3',
+              borderColor: '#8fae7e',
+              borderWidth: 1.5,
               borderRadius: 6
             },
             {
               label: 'Actual (Ton)',
               data: actData,
-              backgroundColor: 'rgba(0, 117, 58, 0.90)',
-              borderColor: '#00562b',
+              backgroundColor: '#4f8a64',
+              borderColor: '#3d7050',
               borderWidth: 1,
               borderRadius: 6
             }
@@ -792,7 +792,7 @@
             }
           },
           scales: {
-            y: { beginAtZero: true, grid: { color: 'rgba(0, 117, 58, 0.08)' }, ticks: { font: { family: 'Inter', weight: '600' }, color: '#4b6353' } },
+            y: { beginAtZero: true, grace: '12%', grid: { color: 'rgba(0, 117, 58, 0.08)' }, ticks: { font: { family: 'Inter', weight: '600' }, color: '#4b6353' } },
             x: { grid: { display: false }, ticks: { font: { family: 'Inter', weight: '700', size: 12 }, color: '#102418' } }
           }
         }
@@ -807,7 +807,7 @@
           datasets: [{
             label: 'Achievement (%)',
             data: pctData,
-            backgroundColor: pctData.map(p => p >= 95 ? '#00753a' : p >= 75 ? '#7cb342' : '#c98a1e'),
+            backgroundColor: pctData.map(p => p >= 95 ? '#4f8a64' : p >= 75 ? '#9dbf8f' : '#d4aa66'),
             borderRadius: 6
           }]
         },
@@ -853,13 +853,15 @@
             {
               label: 'Raw Olives (Ton)',
               data: loadData,
-              backgroundColor: 'rgba(0, 117, 58, 0.86)',
+              backgroundColor: '#cfe1c3',
+              borderColor: '#8fae7e',
+              borderWidth: 1.5,
               borderRadius: 6
             },
             {
               label: 'Extracted Oil (Ton)',
               data: oilData,
-              backgroundColor: 'rgba(124, 179, 66, 0.90)',
+              backgroundColor: '#4f8a64',
               borderRadius: 6
             }
           ]
@@ -896,23 +898,27 @@
             {
               label: 'Extraction Rate (%)',
               data: extractData,
-              borderColor: '#00753a',
-              backgroundColor: 'rgba(124, 179, 66, 0.16)',
+              borderColor: '#4f8a64',
+              backgroundColor: 'rgba(79, 138, 100, 0.12)',
               borderWidth: 3,
               pointRadius: 5,
-              pointBackgroundColor: '#00562b',
+              pointBackgroundColor: '#4f8a64',
               tension: 0.3,
+              fill: 'start',
+              clip: false,
               yAxisID: 'y'
             },
             {
               label: 'Acidity (%)',
               data: acidityData,
-              borderColor: '#c93b3b',
-              backgroundColor: 'rgba(201, 59, 59, 0.10)',
+              borderColor: '#c0645a',
+              backgroundColor: 'rgba(192, 100, 90, 0.10)',
               borderWidth: 3,
               pointRadius: 5,
-              pointBackgroundColor: '#9e2424',
+              pointBackgroundColor: '#9c4a42',
               tension: 0.3,
+              fill: 'start',
+              clip: false,
               yAxisID: 'y1'
             }
           ]
@@ -928,23 +934,27 @@
               align: 'top',
               offset: 4,
               font: { family: 'Inter', weight: '800', size: 10 },
-              color: ctx => ctx.datasetIndex === 0 ? '#00562b' : '#9e2424',
+              color: ctx => ctx.datasetIndex === 0 ? '#00562b' : '#9c4a42',
               formatter: v => v > 0 ? v.toFixed(2) + '%' : ''
             }
           },
           scales: {
-            y: {
-              type: 'linear', position: 'left', beginAtZero: true,
-              title: { display: true, text: 'Extraction (%)', font: { family: 'Inter', weight: '700' }, color: '#00562b' },
-              ticks: { callback: v => v + '%', font: { family: 'Inter', weight: '600' } }
-            },
+            // محورين فوق بعض: الاستخراج في النصف العلوي والحموضة في السفلي
             y1: {
-              type: 'linear', position: 'right', beginAtZero: true, suggestedMax: 1.6,
-              grid: { drawOnChartArea: false },
-              title: { display: true, text: 'Acidity (%)', font: { family: 'Inter', weight: '700' }, color: '#9e2424' },
-              ticks: { callback: v => v + '%', font: { family: 'Inter', weight: '600' } }
+              type: 'linear', position: 'left', stack: 'quality', stackWeight: 1, offset: true,
+              beginAtZero: true, grace: '25%',
+              title: { display: true, text: 'Acidity (%)', font: { family: 'Inter', weight: '700' }, color: '#9c4a42' },
+              ticks: { maxTicksLimit: 5, callback: v => Number(v.toFixed(2)) + '%', font: { family: 'Inter', weight: '600' } },
+              border: { display: true, color: '#c0645a' }
             },
-            x: { ticks: { font: { family: 'Inter', weight: '700', size: 11 }, color: '#102418' } }
+            y: {
+              type: 'linear', position: 'left', stack: 'quality', stackWeight: 1, offset: true,
+              beginAtZero: true, grace: '20%',
+              title: { display: true, text: 'Extraction (%)', font: { family: 'Inter', weight: '700' }, color: '#3d7050' },
+              ticks: { maxTicksLimit: 5, callback: v => v + '%', font: { family: 'Inter', weight: '600' } },
+              border: { display: true, color: '#4f8a64' }
+            },
+            x: { offset: true, ticks: { font: { family: 'Inter', weight: '700', size: 11 }, color: '#102418' } }
           }
         }
       });
