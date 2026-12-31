@@ -1,13 +1,13 @@
 {
-  "reportDate": "2026-12-26",
+  "reportDate": "2026-12-29",
   "totals": {
     "expected": 35,
-    "actual": 38.04
+    "actual": 42.98
   },
   "varieties": [
     {
       "name": "Coratina",
-      "actual": 6.23,
+      "actual": 7.61,
       "expected": 6.73
     },
     {
@@ -27,12 +27,12 @@
     },
     {
       "name": "Koroneiki",
-      "actual": 10.05,
+      "actual": 11.85,
       "expected": 10.55
     },
     {
       "name": "Maraqi",
-      "actual": 17.74,
+      "actual": 19.5,
       "expected": 13.7
     }
   ],
@@ -99,6 +99,13 @@
       "oilTon": 1.026,
       "extractPct": 16.764705882352942,
       "acidityPct": 1.0999999999999999
+    },
+    {
+      "date": "2026-12-29",
+      "loadingTon": 4.94,
+      "oilTon": 0.768,
+      "extractPct": 15.54655870445344,
+      "acidityPct": 0.5599999999999999
     }
   ]
 }
