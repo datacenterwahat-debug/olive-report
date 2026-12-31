@@ -334,45 +334,12 @@
       <span class="section-badge" id="activeFilterBadge">All Varieties</span>
     </div>
 
-    <div class="kpi-grid">
-      <div class="card">
-        <div class="card-header">
-          <div class="icon icon-olive">🎯</div>
-          Total Expected (Target)
-        </div>
-        <div class="kpi-value olive"><span id="kpiExpected">35.00</span><span class="kpi-unit">Ton</span></div>
-        <div class="kpi-sub">
-          <span>Source: target vs actual (Total row)</span>
-          <span class="badge badge-gold">Season Target</span>
-        </div>
+    <div class="card" style="text-align:center; margin-bottom:16px;">
+      <div class="card-header" style="justify-content:center;">
+        <div class="icon icon-green">✅</div>
+        Total Actual (Harvested)
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="icon icon-green">✅</div>
-          Total Actual (Harvested)
-        </div>
-        <div class="kpi-value green"><span id="kpiActual">26.30</span><span class="kpi-unit">Ton</span></div>
-        <div class="kpi-sub">
-          <span>Remaining: <strong id="kpiRemaining">8.70</strong> Ton</span>
-          <span class="badge badge-green" id="kpiStatusBadge">In Progress</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="icon icon-blue">📈</div>
-          Achievement Rate (Actual / Expected)
-        </div>
-        <div class="kpi-value blue" id="kpiAchievementPct">75.1%</div>
-        <div class="progress-wrap">
-          <div class="progress-bar" id="achievementBar" style="width: 75.1%;"></div>
-        </div>
-        <div class="kpi-sub">
-          <span>Plan Completion Progress</span>
-          <span id="kpiDiffLabel">Variance: -8.70 Ton</span>
-        </div>
-      </div>
+      <div class="kpi-value green" style="font-size:3rem;"><span id="kpiActual">0.00</span><span class="kpi-unit">Ton</span></div>
     </div>
 
     <!-- Variety Filter -->
@@ -382,23 +349,12 @@
     </div>
 
     <!-- Variety Charts -->
-    <div class="charts-row">
-      <div class="chart-card">
-        <div class="chart-title">
-          <span>🫒 Varieties Comparison: Expected vs. Actual (Ton)</span>
-        </div>
-        <div class="chart-container">
-          <canvas id="varietyCompareChart"></canvas>
-        </div>
+    <div class="chart-card" style="margin-bottom:16px;">
+      <div class="chart-title">
+        <span>🫒 Actual Production by Variety (Ton &amp; % of Total)</span>
       </div>
-
-      <div class="chart-card">
-        <div class="chart-title">
-          <span>📊 Achievement % by Variety</span>
-        </div>
-        <div class="chart-container">
-          <canvas id="varietyPctChart"></canvas>
-        </div>
+      <div class="chart-container">
+        <canvas id="varietyCompareChart"></canvas>
       </div>
     </div>
 
@@ -587,7 +543,6 @@
     let activeVariety = 'ALL';
 
     let chartVarCompare = null;
-    let chartVarPct = null;
     let chartOilLoading = null;
     let chartOilQuality = null;
 
@@ -676,38 +631,11 @@
     }
 
     function renderKPIs() {
-      let totalExp = 0, totalAct = 0;
-      if (activeVariety === 'ALL') {
-        totalExp = STATE.totals ? STATE.totals.expected : STATE.varieties.reduce((s, v) => s + v.expected, 0);
-        totalAct = STATE.totals ? STATE.totals.actual : STATE.varieties.reduce((s, v) => s + v.actual, 0);
-      } else {
-        const found = STATE.varieties.find(v => v.name === activeVariety);
-        totalExp = found ? found.expected : 0;
-        totalAct = found ? found.actual : 0;
-      }
-
-      const pct = totalExp > 0 ? (totalAct / totalExp) * 100 : 0;
-      const rem = Math.max(0, totalExp - totalAct);
-      const diff = totalAct - totalExp;
-
-      document.getElementById('kpiExpected').textContent = fmt(totalExp, 2);
+      const found = STATE.varieties.find(v => v.name === activeVariety);
+      const totalAct = activeVariety === 'ALL'
+        ? (STATE.totals ? STATE.totals.actual : STATE.varieties.reduce((s, v) => s + v.actual, 0))
+        : (found ? found.actual : 0);
       document.getElementById('kpiActual').textContent = fmt(totalAct, 2);
-      document.getElementById('kpiRemaining').textContent = fmt(rem, 2);
-      document.getElementById('kpiAchievementPct').textContent = fmt(pct, 1) + '%';
-      document.getElementById('kpiDiffLabel').textContent = `Variance: ${diff >= 0 ? '+' : ''}${fmt(diff, 2)} Ton`;
-      document.getElementById('achievementBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
-
-      const statusBadge = document.getElementById('kpiStatusBadge');
-      if (pct >= 100) {
-        statusBadge.textContent = 'Completed 🎯';
-        statusBadge.className = 'badge badge-green';
-      } else if (pct >= 80) {
-        statusBadge.textContent = 'On Track';
-        statusBadge.className = 'badge badge-green';
-      } else {
-        statusBadge.textContent = 'In Progress';
-        statusBadge.className = 'badge badge-gold';
-      }
 
       // Harvest & Oil KPIs (Total Oil Extracted converted to Kg)
       const oilList = STATE.harvestAndOil || [];
@@ -745,12 +673,11 @@
     }
 
     function renderVarietyCharts() {
-      const list = activeVariety === 'ALL' ? STATE.varieties : STATE.varieties.filter(v => v.name === activeVariety);
+      const list = (activeVariety === 'ALL' ? [...STATE.varieties] : STATE.varieties.filter(v => v.name === activeVariety))
+        .sort((a, b) => b.actual - a.actual);
+      const total = STATE.varieties.reduce((s, v) => s + v.actual, 0);
       const labels = list.map(v => v.name);
-      const expData = list.map(v => Number(v.expected.toFixed(2)));
       const actData = list.map(v => Number(v.actual.toFixed(2)));
-      const pctData = list.map(v => v.expected > 0 ? Number(((v.actual / v.expected) * 100).toFixed(1)) : 0);
-      const maxPct = Math.max(110, ...pctData.map(p => Math.ceil((p + 25) / 25) * 25));
 
       if (chartVarCompare) chartVarCompare.destroy();
       const ctx1 = document.getElementById('varietyCompareChart').getContext('2d');
@@ -759,14 +686,6 @@
         data: {
           labels,
           datasets: [
-            {
-              label: 'Expected (Ton)',
-              data: expData,
-              backgroundColor: '#c98a1e',
-              borderColor: '#a87115',
-              borderWidth: 1.5,
-              borderRadius: 6
-            },
             {
               label: 'Actual (Ton)',
               data: actData,
@@ -780,16 +699,17 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 24 } },
+          layout: { padding: { top: 40 } },
           plugins: {
-            legend: { position: 'top', labels: { font: { family: 'Inter', weight: '700', size: 12 }, color: '#000' } },
+            legend: { display: false },
             datalabels: {
               anchor: 'end',
               align: 'top',
               offset: 2,
               color: '#000',
               font: { family: 'Inter', weight: '800', size: 11 },
-              formatter: v => v > 0 ? v.toFixed(2) : ''
+              textAlign: 'center',
+              formatter: v => v > 0 ? [v.toFixed(2) + ' Ton', (total > 0 ? (v / total * 100).toFixed(1) : '0.0') + '%'] : ''
             }
           },
           scales: {
@@ -799,41 +719,6 @@
         }
       });
 
-      if (chartVarPct) chartVarPct.destroy();
-      const ctx2 = document.getElementById('varietyPctChart').getContext('2d');
-      chartVarPct = new Chart(ctx2, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [{
-            label: 'Achievement (%)',
-            data: pctData,
-            backgroundColor: pctData.map(p => p >= 95 ? '#00753a' : p >= 75 ? '#9dbf8f' : '#d4aa66'),
-            borderRadius: 6
-          }]
-        },
-        options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          layout: { padding: { right: 44 } },
-          plugins: {
-            legend: { display: false },
-            datalabels: {
-              anchor: 'end',
-              align: 'end',
-              offset: 4,
-              color: '#000',
-              font: { family: 'Inter', weight: '800', size: 12 },
-              formatter: v => v.toFixed(1) + '%'
-            }
-          },
-          scales: {
-            x: { beginAtZero: true, suggestedMax: maxPct, grid: { color: 'rgba(0, 117, 58, 0.08)' }, ticks: { callback: v => v + '%', font: { family: 'Inter', weight: '600' } } },
-            y: { grid: { display: false }, ticks: { font: { family: 'Inter', weight: '700', size: 12 }, color: '#000' } }
-          }
-        }
-      });
     }
 
     function renderOilChartsAndTable() {
