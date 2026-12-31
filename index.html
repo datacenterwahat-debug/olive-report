@@ -342,12 +342,6 @@
       <div class="kpi-value green" style="font-size:3rem;"><span id="kpiActual">0.00</span><span class="kpi-unit">Ton</span></div>
     </div>
 
-    <!-- Variety Filter -->
-    <div class="filter-bar" id="varietyFilterBar">
-      <span class="filter-label">Filter by Variety:</span>
-      <button type="button" class="filter-btn active" onclick="setVarietyFilter('ALL')">All</button>
-    </div>
-
     <!-- Variety Charts -->
     <div class="chart-card" style="margin-bottom:16px;">
       <div class="chart-title">
@@ -601,23 +595,6 @@
         renderAll();
       loadDataFromServer();
       showStatus('↺ Local data cleared. Reloaded the published data.json.');
-    }
-
-    function setVarietyFilter(name) {
-      activeVariety = name;
-      renderAll();
-    }
-
-    function renderFilterButtons() {
-      const bar = document.getElementById('varietyFilterBar');
-      let html = '<span class="filter-label">Filter by Variety:</span>';
-      html += `<button type="button" class="filter-btn ${activeVariety === 'ALL' ? 'active' : ''}" onclick="setVarietyFilter('ALL')">All</button>`;
-      STATE.varieties.forEach(v => {
-        const safe = v.name.replace(/'/g, "\\'");
-        html += `<button type="button" class="filter-btn ${activeVariety === v.name ? 'active' : ''}" onclick="setVarietyFilter('${safe}')">${v.name}</button>`;
-      });
-      bar.innerHTML = html;
-      document.getElementById('activeFilterBadge').textContent = activeVariety === 'ALL' ? 'All Varieties' : activeVariety;
     }
 
     function getLatestDateFromOil(oilList) {
@@ -881,7 +858,6 @@
     }
 
     function renderAll() {
-      renderFilterButtons();
       renderKPIs();
       renderVarietyCharts();
       renderOilChartsAndTable();
